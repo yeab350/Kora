@@ -1,0 +1,23 @@
+/**
+ * Next.js proxy file (renamed from middleware in Next.js 16).
+ * Handles locale detection and routing for next-intl.
+ * - Reads the NEXT_LOCALE cookie (set when user manually switches language)
+ * - Falls back to the browser's Accept-Language header
+ * - Defaults to English if no match is found
+ */
+import createMiddleware from 'next-intl/middleware';
+import { routing } from './i18n/routing';
+
+export default createMiddleware(routing);
+
+export const config = {
+  // Match all pathnames except for:
+  // - Next.js internals (/_next/)
+  // - API routes (/api/)
+  // - Static files (favicon.ico, images, etc.)
+  matcher: [
+    '/',
+    '/(am|en)/:path*',
+    '/((?!api|_next/static|_next/image|favicon.ico|.*\\..*).*)',
+  ],
+};
