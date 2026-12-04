@@ -1,21 +1,19 @@
-/**
- * Contact page — Full contact form + channel links + map placeholder.
- * Form uses Formspree for submission (no paid backend).
- * PLACEHOLDER: Replace FORMSPREE_ID with your actual Formspree form ID from formspree.io.
- * Fallback: if Formspree fails, shows a mailto link.
- */
+/** Contact page with a Formspree form and an email-composer fallback. */
 'use client';
 
-import { useState, useEffect, Suspense, FormEvent } from 'react';
+import { useState, Suspense, FormEvent } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations, useLocale } from 'next-intl';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ScrollReveal from '@/components/ScrollReveal';
 
-// [PLACEHOLDER] Replace with your Formspree form ID from https://formspree.io
-const FORMSPREE_ID = 'xplaceholder';
-const FORMSPREE_URL = `https://formspree.io/f/${FORMSPREE_ID}`;
+const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID;
+const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim();
+const FORMSPREE_URL = FORMSPREE_ID ? `https://formspree.io/f/${FORMSPREE_ID}` : null;
+const MAILTO_FALLBACK = CONTACT_EMAIL
+  ? `mailto:${CONTACT_EMAIL}?subject=Contact%20Siket%20Solutions`
+  : 'mailto:?subject=Contact%20Siket%20Solutions';
 
 type FormState = 'idle' | 'sending' | 'success' | 'error';
 
@@ -25,32 +23,28 @@ function ContactFormFields() {
   const isAm = locale === 'am';
   const searchParams = useSearchParams();
   const [state, setState] = useState<FormState>('idle');
-  const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
-
-  useEffect(() => {
-    const service = searchParams.get('service');
-    const speed = searchParams.get('speed');
-    if (service) {
-      const serviceNameMap: Record<string, { en: string; am: string }> = {
-        website: { en: 'Custom Business Website', am: 'ብጁ የቢዝነስ ድረ-ገጽ' },
-        ecommerce: { en: 'E-Commerce Platform', am: 'የኢ-ኮሜርስ / የሸቀጥ መድረክ' },
-        webapp: { en: 'Custom Web Application', am: 'ብጁ የድር መተግበሪያ' },
-        mobile: { en: 'Android & iOS Mobile App', am: 'የ Android እና iOS ሞባይል አፕ' },
-        'gmb-seo': { en: 'Google Maps & SEO Dominance', am: 'Google Maps እና የፍለጋ የበላይነት' },
-      };
-      const formattedService = serviceNameMap[service] ? (isAm ? serviceNameMap[service].am : serviceNameMap[service].en) : service;
-      const speedText = speed === 'rush' ? (isAm ? 'ፈጣን የ7-ቀን ስፕሪንት' : 'Priority 7-Day Sprint') : (isAm ? 'መደበኛ የጊዜ ሰሌዳ' : 'Standard Delivery');
-      setFormData((prev) => ({
-        ...prev,
-        message: isAm
-          ? `ሰላም የኮራ ዲጂታል ቡድን፣ ስለ ${formattedService} (${speedText}) መስራት እንፈልጋለን። እባክዎ ቀጣይ እርምጃዎችን እና የክፍያ ዝርዝሮችን ያጋሩን።`
-          : `Hello Kora Digital team, I would like to get started with engineering our ${formattedService} (${speedText}). Please share next steps and milestone details.`,
-      }));
-    }
-  }, [searchParams, isAm]);
+  const service = searchParams.get('service');
+  const serviceNames: Record<string, { en: string; am: string }> = {
+    website: { en: 'website design', am: 'የድረ-ገጽ ዲዛይን' },
+    ecommerce: { en: 'an online store', am: 'የመስመር ላይ መደብር' },
+    webapp: { en: 'a web application', am: 'የድር መተግበሪያ' },
+    mobile: { en: 'a mobile application', am: 'የሞባይል መተግበሪያ' },
+    'gmb-seo': { en: 'Google Business Profile and local SEO', am: 'Google Business Profile እና አካባቢያዊ SEO' },
+  };
+  const serviceName = service ? serviceNames[service] : undefined;
+  const initialMessage = serviceName
+    ? isAm
+      ? `ሰላም የስኬት ሶሉሽንስ ቡድን፣ ስለ ${serviceName.am} ማወቅ እፈልጋለሁ።`
+      : `Hello Siket Solutions, I would like to ask about ${serviceName.en}.`
+    : '';
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: initialMessage });
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (!FORMSPREE_URL) {
+      setState('error');
+      return;
+    }
     setState('sending');
 
     try {
@@ -97,7 +91,6 @@ function ContactFormFields() {
           type="text"
           required
           className="input"
-          placeholder={isAm ? 'አበበ ግርማ' : 'Abebe Girma'}
           value={formData.name}
           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
         />
@@ -113,7 +106,6 @@ function ContactFormFields() {
             type="email"
             required
             className="input"
-            placeholder="you@company.et"
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
           />
@@ -126,7 +118,6 @@ function ContactFormFields() {
             id="contact-phone"
             type="tel"
             className="input"
-            placeholder="+251 9__ __ __ __"
             value={formData.phone}
             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
           />
@@ -142,7 +133,6 @@ function ContactFormFields() {
           required
           className="input"
           rows={5}
-          placeholder={isAm ? 'በአዲስ አበባ ለሚገኘው ቢዝነሳችን ድረ-ገጽ እንፈልጋለን...' : 'I need a website for my restaurant in Addis Ababa...'}
           value={formData.message}
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
           style={{ resize: 'vertical', minHeight: '140px' }}
@@ -153,7 +143,9 @@ function ContactFormFields() {
         <div style={{ padding: '0.85rem 1rem', background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.25)', borderRadius: '0.5rem' }}>
           <p style={{ color: '#ef4444', fontSize: '0.88rem', margin: 0 }}>
             {t('error')}{' '}
-            <a href="mailto:hello@koradigital.et" style={{ textDecoration: 'underline', color: '#ef4444' }}>hello@koradigital.et</a>
+            <a href={MAILTO_FALLBACK} style={{ textDecoration: 'underline', color: '#ef4444' }}>
+              {isAm ? 'ኢሜይል መተግበሪያን ይክፈቱ' : 'Open your email app'}
+            </a>
           </p>
         </div>
       )}
@@ -172,11 +164,6 @@ function ContactFormFields() {
         )}
       </button>
 
-      {/* Placeholder notice for form ID */}
-      <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textAlign: 'center' }}>
-        <span className="placeholder-badge">DEV NOTE</span> Replace <code>FORMSPREE_ID</code> in <code>contact/page.tsx</code> with your form ID from{' '}
-        <a href="https://formspree.io" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--brand-primary, #2563eb)' }}>formspree.io</a>
-      </p>
     </form>
   );
 }
@@ -193,41 +180,6 @@ export default function ContactPage() {
   const t = useTranslations('contact');
   const locale = useLocale();
   const isAm = locale === 'am';
-
-  const channels = [
-    {
-      id: 'contact-telegram',
-      icon: '✈️',
-      label: t('channels.telegram'),
-      value: t('channels.telegramHandle'),
-      href: `https://t.me/${t('channels.telegramHandle').replace('@', '')}`,
-      color: '#2196f3',
-    },
-    {
-      id: 'contact-whatsapp',
-      icon: '📱',
-      label: t('channels.whatsapp'),
-      value: t('channels.whatsappNumber'),
-      href: `https://wa.me/${t('channels.whatsappNumber').replace(/\D/g, '')}`,
-      color: '#25d366',
-    },
-    {
-      id: 'contact-phone',
-      icon: '📞',
-      label: t('channels.phone'),
-      value: t('channels.phoneNumber'),
-      href: `tel:${t('channels.phoneNumber')}`,
-      color: '#06b6d4',
-    },
-    {
-      id: 'contact-email',
-      icon: '📧',
-      label: t('channels.email'),
-      value: t('channels.emailAddress'),
-      href: `mailto:${t('channels.emailAddress')}`,
-      color: '#8b5cf6',
-    },
-  ];
 
   return (
     <>
@@ -271,100 +223,13 @@ export default function ContactPage() {
 
               {/* Sidebar */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-                {/* Channel cards */}
                 <ScrollReveal delay={80}>
                   <div className="tech-card" style={{ padding: '2rem', borderRadius: 'var(--radius-xl)' }}>
                     <h2 style={{ fontSize: '1.15rem', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '1.5rem' }}>
-                      {t('channels.title')}
-                    </h2>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                      {channels.map((channel) => (
-                        <a
-                          key={channel.id}
-                          id={channel.id}
-                          href={channel.href}
-                          target={channel.id !== 'contact-phone' && channel.id !== 'contact-email' ? '_blank' : undefined}
-                          rel="noopener noreferrer"
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '1rem',
-                            padding: '1rem',
-                            borderRadius: 'var(--radius-lg)',
-                            border: '1.5px solid var(--border-color)',
-                            transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
-                            textDecoration: 'none',
-                          }}
-                          onMouseEnter={(e) => {
-                            (e.currentTarget as HTMLElement).style.borderColor = channel.color;
-                            (e.currentTarget as HTMLElement).style.background = `${channel.color}15`;
-                            (e.currentTarget as HTMLElement).style.transform = 'translateY(-2px)';
-                          }}
-                          onMouseLeave={(e) => {
-                            (e.currentTarget as HTMLElement).style.borderColor = 'var(--border-color)';
-                            (e.currentTarget as HTMLElement).style.background = 'transparent';
-                            (e.currentTarget as HTMLElement).style.transform = 'none';
-                          }}
-                        >
-                          <div style={{
-                            width: '46px',
-                            height: '46px',
-                            borderRadius: 'var(--radius-md)',
-                            background: `${channel.color}20`,
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            fontSize: '1.4rem',
-                            flexShrink: 0,
-                          }}>
-                            {channel.icon}
-                          </div>
-                          <div>
-                            <div style={{ fontSize: '0.78rem', fontWeight: '600', color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                              {channel.label}
-                            </div>
-                            <div style={{ fontSize: '0.92rem', fontWeight: '600', color: 'var(--text-primary)', marginTop: '0.15rem' }}>
-                              {channel.value}
-                            </div>
-                          </div>
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                </ScrollReveal>
-
-                {/* Map placeholder */}
-                <ScrollReveal delay={160}>
-                  <div className="tech-card" style={{ padding: '2rem', borderRadius: 'var(--radius-xl)' }}>
-                    <h2 style={{ fontSize: '1.1rem', fontWeight: '700', color: 'var(--text-primary)', marginBottom: '0.5rem' }}>
                       {t('location.title')}
                     </h2>
-                    <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', marginBottom: '1.25rem' }}>
+                    <p style={{ color: 'var(--text-secondary)', margin: 0 }}>
                       📍 {t('location.address')}
-                      <span className="placeholder-badge" style={{ marginLeft: '0.5rem' }}>{isAm ? 'ምትካ' : 'placeholder'}</span>
-                    </p>
-                    {/* Map embed placeholder */}
-                    <div
-                      className="map-placeholder"
-                      style={{ height: '220px', borderRadius: '0.75rem' }}
-                    >
-                      <div style={{ textAlign: 'center' }}>
-                        <div style={{ fontSize: '2.5rem', marginBottom: '0.75rem' }}>🗺️</div>
-                        <div style={{ fontWeight: '600', marginBottom: '0.25rem' }}>{isAm ? 'አዲስ አበባ፣ ኢትዮጵያ' : 'Addis Ababa, Ethiopia'}</div>
-                        <div style={{ fontSize: '0.8rem', opacity: 0.7 }}>
-                          {isAm ? '[ምትካ — የGoogle Maps ካርታ እዚህ ይካተታል]' : '[PLACEHOLDER — embed Google Maps iframe here]'}
-                        </div>
-                        {/* 
-                          TO REPLACE: Embed a Google Maps iframe:
-                          <iframe
-                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!..."
-                            width="100%" height="220" style={{border:0}} loading="lazy"
-                          />
-                        */}
-                      </div>
-                    </div>
-                    <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '0.75rem' }}>
-                      {t('location.detail')}
                     </p>
                   </div>
                 </ScrollReveal>

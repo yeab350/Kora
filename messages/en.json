@@ -8,130 +8,99 @@
     "getStarted": "Get Started"
   },
   "hero": {
-    "tagline1": "We Build the Digital Future of Ethiopian Business",
-    "tagline2": "Your Growth Online Starts Here",
-    "tagline3": "From Addis to the World — Websites, Apps & Google Presence",
-    "tagline": "We Build the Digital Future of Ethiopian Business",
-    "subtitle": "Kora Digital helps small and medium businesses thrive online — with custom websites, mobile apps, and powerful Google Business optimization.",
+    "tagline1": "Your success, built digitally.",
+    "tagline2": "Success, engineered in Addis Ababa.",
+    "tagline3": "Local businesses succeed online with Siket.",
+    "tagline": "Your success, built digitally.",
+    "subtitle": "Siket Solutions helps Addis Ababa businesses succeed online with websites, web and mobile apps, Google Business Profiles, local SEO, analytics, and support.",
     "cta1": "See Our Services",
     "cta2": "Talk to Us"
   },
   "services": {
     "title": "What We Build",
-    "subtitle": "End-to-end digital services tailored for growing businesses.",
+    "subtitle": "Digital services for local businesses, from websites and apps to ongoing support.",
     "items": {
       "web": {
         "title": "Website Design & Development",
-        "description": "Fast, beautiful, mobile-first websites that convert visitors into customers. Every site is custom-built, SEO-ready, and optimized for Ethiopian internet speeds.",
-        "features": ["Custom design & branding", "Mobile-first & responsive", "SEO-optimized", "Fast loading on slow connections", "CMS integration (WordPress, headless)"]
+        "description": "We design and develop websites for local businesses, with project scope agreed together before work begins.",
+        "features": ["Website design", "Responsive development", "Search-ready structure"]
       },
       "app": {
         "title": "Web & Mobile App Development",
-        "description": "From simple web tools to full-featured Android/iOS apps, we build what your business needs to run smarter and serve customers better.",
-        "features": ["React / Next.js web apps", "Android & iOS mobile apps", "REST APIs & backend", "Payment integration (Telebirr, CBE)", "Ongoing support & updates"]
+        "description": "We build web and mobile applications based on the needs and scope agreed for each project.",
+        "features": ["Web applications", "Mobile applications", "Project-specific development"]
       },
       "gmb": {
         "title": "Google Business Profile Setup & Management",
-        "description": "Get found on Google Maps and search results. We set up, verify, and actively manage your Google Business Profile so local customers find you first.",
-        "features": ["Profile setup & verification", "Category & keyword optimization", "Photo & post management", "Review monitoring & replies", "Monthly performance reports"]
+        "description": "We help businesses set up and manage their Google Business Profile with accurate business information.",
+        "features": ["Profile setup", "Business information updates", "Ongoing profile management"]
       },
       "seo": {
         "title": "Local SEO & Analytics",
-        "description": "Rank higher in local search results and understand how your digital presence is performing with clear, actionable analytics reports.",
-        "features": ["Local keyword strategy", "On-page SEO", "Google Search Console setup", "Monthly analytics reports", "Competitor analysis"]
+        "description": "We improve local search information and provide analytics and reporting for your digital presence.",
+        "features": ["Local search review", "On-page improvements", "Performance reporting"]
+      },
+      "analytics": {
+        "title": "Analytics & Reporting",
+        "description": "We help set up analytics and prepare reports to make website activity easier to understand.",
+        "features": ["Analytics setup", "Website activity reporting", "Findings and recommendations"]
+      },
+      "support": {
+        "title": "Maintenance & Support",
+        "description": "We provide maintenance and support for websites and applications after launch.",
+        "features": ["Updates", "Content changes", "Ongoing support"]
       }
     }
   },
-  "why": {
-    "title": "Why Choose Kora Digital?",
-    "subtitle": "We are not a generic agency. We are a team of passionate engineers and designers who understand Ethiopian business.",
-    "items": [
-      {"icon": "🇪🇹", "title": "Built for Ethiopia", "description": "We know the local market, the challenges of slow internet, and the opportunities in Ethiopia's growing digital economy."},
-      {"icon": "🎓", "title": "Expert Software Engineers", "description": "Founded by 8 engineers specializing in Software Engineering and Computer Science, building modern digital products for Ethiopia and beyond."},
-      {"icon": "⚡", "title": "Fast & Lightweight", "description": "Every product we build is optimized for speed and low data usage — because most Ethiopian users browse on mobile."},
-      {"icon": "🤝", "title": "Long-term Partnership", "description": "We don't just build and disappear. We offer maintenance, updates, and growth support so your digital presence keeps improving."},
-      {"icon": "💡", "title": "Full-Stack Expertise", "description": "From UI/UX design to server infrastructure, our team covers the full stack — no outsourcing, no middlemen."},
-      {"icon": "📊", "title": "Results You Can Measure", "description": "We set clear goals and report on real metrics: traffic, calls, reviews, and conversions — not just 'impressions'."}
-    ]
-  },
   "portfolio": {
-    "title": "Featured Projects",
-    "subtitle": "A showcase of verified client solutions and platforms engineered by Kora Digital.",
+    "title": "Selected Projects",
+    "subtitle": "Projects built by the Siket Solutions founding team.",
     "viewAll": "View All Projects",
     "projects": [
       {
-        "title": "Specialty Coffee E-Commerce & Mobile App",
-        "category": "E-Commerce + Mobile App",
-        "description": "Full-stack online coffee ordering platform with an accompanying iOS and Android mobile app. Features single-origin bean selections, roasting profiles, and instant Telebirr & CBE Birr payment checkout.",
-        "tags": ["Next.js 16", "React Native", "Telebirr", "E-Commerce", "iOS / Android"],
-        "placeholder": false
+        "title": "Hair Appointment Booking Website",
+        "category": "Website",
+        "description": "A bilingual English and Amharic appointment-booking site for a hair salon. Visitors can browse hairstyles and their durations, see which stylists perform each style, and book a date and time. The site also presents the salon's gallery, team, services, and story. Built as a general salon template, not for a specific client.",
+        "tags": ["Next.js", "TypeScript", "Tailwind CSS", "English + Amharic", "Light + Dark Mode", "Ethiopian Calendar"]
       },
       {
-        "title": "Luxury Nail Studio & Booking Portal",
-        "category": "Website + Booking Portal",
-        "description": "Chic salon website with an interactive appointment booking engine. Clients browse nail art galleries, select stylists, reserve real-time time slots, and receive automated SMS reminders.",
-        "tags": ["Next.js 16", "Online Booking", "Calendar API", "Local SEO", "Mobile-First"],
-        "placeholder": false
-      },
-      {
-        "title": "Addis Restaurant Chain",
-        "category": "Website + GMB",
-        "description": "Multi-location restaurant website with online menu and Google Business optimization across 3 branches.",
-        "tags": ["Next.js", "Google Maps API", "GMB"],
-        "placeholder": true
-      },
-      {
-        "title": "Ethiopia Import-Export Co.",
-        "category": "Web App",
-        "description": "B2B trading platform connecting Ethiopian exporters with international buyers — with real-time inventory and order tracking.",
-        "tags": ["React", "Node.js", "PostgreSQL"],
-        "placeholder": true
-      },
-      {
-        "title": "Addis Health Clinic",
-        "category": "Website + SEO",
-        "description": "Appointment booking website with local SEO that tripled online inquiries within 3 months.",
-        "tags": ["WordPress", "Local SEO", "Analytics"],
-        "placeholder": true
-      },
-      {
-        "title": "School Management System",
-        "category": "Web App",
-        "description": "Full student, teacher, and parent portal for a private school in Addis Ababa.",
-        "tags": ["Next.js", "PostgreSQL", "SMS API"],
-        "placeholder": true
+        "title": "Shine Management System",
+        "category": "Management System",
+        "description": "A management system built for Shine.",
+        "tags": []
       }
     ]
   },
   "team": {
-    "title": "Meet the Team",
-    "subtitle": "8 tech founders — 4 Software Engineers, 4 Computer Scientists — united by one goal: growing Ethiopian businesses online.",
+    "title": "Meet the Founders",
+    "subtitle": "Based in Addis Ababa: 4 Software Engineering students and 4 Computer Science students.",
     "members": [
-      {"name": "Placeholder Name", "role": "Co-Founder & Lead Full-Stack Engineer", "dept": "Software Engineering", "placeholder": true},
-      {"name": "Placeholder Name", "role": "Co-Founder & Mobile Developer", "dept": "Software Engineering", "placeholder": true},
-      {"name": "Placeholder Name", "role": "Co-Founder & UI/UX Designer", "dept": "Software Engineering", "placeholder": true},
-      {"name": "Placeholder Name", "role": "Co-Founder & Backend Engineer", "dept": "Software Engineering", "placeholder": true},
-      {"name": "Placeholder Name", "role": "Co-Founder & SEO Specialist", "dept": "Computer Science", "placeholder": true},
-      {"name": "Placeholder Name", "role": "Co-Founder & Data & Analytics Lead", "dept": "Computer Science", "placeholder": true},
-      {"name": "Placeholder Name", "role": "Co-Founder & Cloud & DevOps", "dept": "Computer Science", "placeholder": true},
-      {"name": "Placeholder Name", "role": "Co-Founder & Project Manager", "dept": "Computer Science", "placeholder": true}
+      {"name": "Hasset Meseret", "role": "Co-founder", "responsibility": "Project Manager"},
+      {"name": "Arsema Ketema", "role": "Co-founder"},
+      {"name": "Fasika Lema", "role": "Co-founder", "responsibility": "Technical Lead"},
+      {"name": "Noah Samuel", "role": "Co-founder"},
+      {"name": "Redeat Ephrem", "role": "Co-founder", "responsibility": "Business Lead"},
+      {"name": "Fenet Desta", "role": "Co-founder"},
+      {"name": "Yeab Tsegaye", "role": "Co-founder", "responsibility": "Finance Manager"},
+      {"name": "Stefan Stefanian", "role": "Co-founder"}
     ]
   },
   "about": {
     "title": "Our Story",
-    "subtitle": "From passionate computer scientists to Addis Ababa's newest digital agency.",
-    "story": "We are a team of 8 passionate computer scientists and software engineers in Addis Ababa. After years of watching Ethiopian businesses struggle to establish a meaningful online presence, we decided to build a modern tech company to solve this.\n\nKora Digital was founded with a simple belief: every Ethiopian business, no matter its size, deserves a strong digital identity. We combine technical excellence with deep local knowledge to build digital solutions that actually work in the Ethiopian context — fast on mobile, designed for local users, and optimized to be found on Google.\n\nToday, our team of 8 co-founders brings specialized expertise in software engineering, web architecture, cloud infrastructure, design, and local SEO. We are just getting started.",
-    "mission": "To empower Ethiopian businesses with world-class digital tools and presence — bridging the gap between local ambition and global opportunity.",
+    "subtitle": "Siket (ስኬት) means success in Amharic.",
+    "nameMeaning": "Siket (ስኬት) means success in Amharic. Siket Solutions exists to help local businesses succeed online — with websites, apps, Google Business Profiles, local SEO, clear reporting, and support that stays after launch.",
+    "story": "Siket Solutions was founded in Addis Ababa by eight HiLCoE students: four studying Software Engineering and four studying Computer Science.\n\nSiket (ስኬት) means success in Amharic. Our founding team is building digital services to help local businesses establish and grow their online presence.\n\nOur services include website design and development, web and mobile applications, Google Business Profile setup and management, local SEO, analytics and reporting, maintenance, and support.",
+    "mission": "To help local businesses succeed online with practical digital services.",
     "values": [
-      {"title": "Excellence", "description": "We hold ourselves to international standards while staying rooted in local context."},
-      {"title": "Integrity", "description": "We are honest about what we can and cannot do, and we deliver on every promise."},
-      {"title": "Innovation", "description": "We constantly explore new technologies and approaches to serve our clients better."},
-      {"title": "Community", "description": "Growing Ethiopian businesses is growing Ethiopia — and that motivates everything we do."}
+      {"title": "Care", "description": "We pay attention to the people and needs behind each project."},
+      {"title": "Clarity", "description": "We communicate project scope and constraints directly."},
+      {"title": "Learning", "description": "As students, we keep building our skills through study and project work."},
+      {"title": "Community", "description": "We are based in Addis Ababa and want to contribute to local businesses."}
     ]
   },
   "contact": {
     "title": "Let's Build Something Together",
-    "subtitle": "Ready to grow your business online? Tell us about your project and we'll get back to you within 24 hours.",
+    "subtitle": "Share a few details about your project using the form below.",
     "form": {
       "name": "Full Name",
       "email": "Email Address",
@@ -139,76 +108,39 @@
       "message": "Tell us about your project",
       "submit": "Send Message",
       "sending": "Sending...",
-      "success": "Thank you! We'll be in touch within 24 hours.",
+      "success": "Thank you. Your message has been received.",
       "error": "Something went wrong. Please try emailing us directly."
     },
-    "channels": {
-      "title": "Other Ways to Reach Us",
-      "telegram": "Telegram",
-      "whatsapp": "WhatsApp",
-      "phone": "Phone",
-      "email": "Email",
-      "telegramHandle": "@koradigital",
-      "whatsappNumber": "+251900000000",
-      "phoneNumber": "+251900000000",
-      "emailAddress": "hello@koradigital.et"
-    },
+    "channels": {"title": "Contact"},
     "location": {
       "title": "Our Location",
       "address": "Addis Ababa, Ethiopia",
-      "detail": "[Placeholder — add exact address]"
+      "detail": ""
     }
   },
   "footer": {
-    "tagline": "Building Ethiopia's digital future, one business at a time.",
-    "copyright": "© 2025 Kora Digital. All rights reserved.",
-    "links": {
-      "privacy": "Privacy Policy",
-      "terms": "Terms of Service"
-    }
+    "tagline": "Your success, built digitally — from Addis Ababa.",
+    "copyright": "© 2026 Siket Solutions. All rights reserved."
   },
   "cta": {
     "title": "Ready to Grow Online?",
     "subtitle": "Let's talk about your business and build something great together.",
     "button": "Start Your Project"
   },
-  "estimator": {
-    "badge": "Instant Project Scope",
-    "title": "Interactive Cost & Scope Estimator",
-    "subtitle": "Select your project specifications and receive an instant turnaround estimate and architectural breakdown tailored for the Ethiopian market.",
-    "typeTitle": "1. What would you like us to engineer?",
-    "addonsTitle": "2. Select Key Add-ons & Integrations",
-    "speedTitle": "3. Delivery Timeline Preference",
-    "receiptTitle": "Estimated Scope Summary",
-    "estTime": "Estimated Turnaround",
-    "estInvestment": "Starting Range (ETB / USD)",
-    "includesLabel": "What's Included in this Scope:",
-    "lockQuote": "Proceed With This Scope"
-  },
-  "roadmap": {
-    "badge": "How We Build",
-    "title": "Our 5-Step Engineering & Launch Roadmap",
-    "subtitle": "From initial telecom audit in Addis Ababa to high-performance edge deployment — here is how our 8 founders deliver your digital advantage."
-  },
-  "testimonials": {
-    "badge": "Verified Client Impact",
-    "title": "Real Results for Ethiopian Enterprises",
-    "subtitle": "See how local companies transformed their customer acquisition, Google rankings, and digital sales with Kora Digital."
-  },
-  "faq": {
-    "badge": "Clear Answers",
-    "title": "Frequently Asked Questions",
-    "subtitle": "Everything you need to know about pricing, local payments, Ethio Telecom speed optimization, and working with our 8 co-founders."
-  },
-  "infrastructure": {
-    "badge": "Telecom Performance Benchmark",
-    "title": "Engineered for Ethiopian Bandwidth & Low Latency",
-    "subtitle": "Most Ethiopian users browse via 3G and 4G mobile connections. Here is how our Next.js edge caching outperforms standard websites."
+  "seo": {
+    "siteName": "Siket Solutions",
+    "defaultTitle": "Siket Solutions — Websites, Apps & Local SEO in Addis Ababa",
+    "defaultDescription": "Addis Ababa studio for website design, web and mobile apps, Google Business Profile management, local SEO, analytics, and support. Your success, built digitally.",
+    "ogTitle": "Siket Solutions — Your success, built digitally.",
+    "homeTitle": "Siket Solutions — Web Design, Apps & Google Business | Addis Ababa",
+    "servicesDescription": "Website design, web and mobile apps, Google Business Profile management, local SEO, analytics, and maintenance from Siket Solutions in Addis Ababa.",
+    "portfolioDescription": "Explore the bilingual Hair Appointment Booking Website template and the Shine Management System built by the Siket Solutions team.",
+    "aboutDescription": "Siket means success. Siket Solutions is an Addis Ababa studio founded by eight HiLCoE students to help local businesses succeed online.",
+    "contactDescription": "Talk to Siket Solutions in Addis Ababa about a website, app, Google Business Profile, local SEO, or ongoing support."
   },
   "common": {
     "learnMore": "Learn More",
     "viewProject": "View Project",
-    "placeholder": "[PLACEHOLDER]",
     "darkMode": "Dark mode",
     "lightMode": "Light mode",
     "language": "Language"

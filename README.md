@@ -1,8 +1,16 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Siket Solutions
 
-## Getting Started
+Bilingual (English and Amharic) website for Siket Solutions, an Addis Ababa digital services company founded by eight HiLCoE students: four Software Engineering students and four Computer Science students. “Siket” (ስኬት) means “success” in Amharic.
 
-First, run the development server:
+The company provides website design and development, web and mobile applications, Google Business Profile setup and management, local SEO, analytics and reporting, maintenance, and support.
+
+## Development
+
+Requires Node.js and npm.
+
+## Run Locally
+
+Install dependencies and run the development server:
 
 ```bash
 npm run dev
@@ -14,11 +22,15 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000/en](http://localhost:3000/en) for English or [http://localhost:3000/am](http://localhost:3000/am) for Amharic.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Run `npm run lint` to lint the project and `npm run build` to create a production build.
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+
+## Configuration
+
+Set `NEXT_PUBLIC_FORMSPREE_ID` to enable contact-form submissions. Set `NEXT_PUBLIC_CONTACT_EMAIL` to show a contact email link. Set `NEXT_PUBLIC_SITE_URL` to publish absolute canonical, sitemap, and robots URLs.
 
 ## Learn More
 

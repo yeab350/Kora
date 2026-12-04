@@ -75,7 +75,7 @@ export default function Navbar() {
         <div className="container-wide">
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: '72px' }}>
             {/* Logo */}
-            <Link href="/" aria-label="Kora Digital — Home">
+            <Link href="/" aria-label="Siket Solutions — Home">
               <Logo style={{ color: 'var(--text-primary)', height: '32px', width: 'auto' }} />
             </Link>
 

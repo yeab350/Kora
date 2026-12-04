@@ -13,15 +13,27 @@ import { Link } from '@/i18n/navigation';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ScrollReveal from '@/components/ScrollReveal';
+import { localeAlternates, siteName } from '@/lib/site';
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'services' });
+  const seo = await getTranslations({ locale, namespace: 'seo' });
   return {
-    title: `${t('title')} — Kora Digital`,
-    description: t('subtitle'),
+    title: t('title'),
+    description: seo('servicesDescription'),
+    openGraph: {
+      type: 'website',
+      locale: locale === 'am' ? 'am_ET' : 'en_US',
+      alternateLocale: locale === 'am' ? ['en_US'] : ['am_ET'],
+      title: `${t('title')} | ${siteName(locale)}`,
+      description: seo('servicesDescription'),
+      siteName: siteName(locale),
+      url: `/${locale}/services`,
+    },
+    alternates: localeAlternates('/services', locale),
   };
 }
 

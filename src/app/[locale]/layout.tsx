@@ -15,6 +15,7 @@ import { getMessages, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import { ThemeProvider } from '@/components/ThemeProvider';
+import { localeAlternates, SITE_NAME, SITE_URL, siteName } from '@/lib/site';
 import '../globals.css';
 
 // Latin font — Inter for clean modern look
@@ -32,38 +33,33 @@ const notoSansEthiopic = Noto_Sans_Ethiopic({
   weight: ['400', '500', '600', '700'],
 });
 
-// LocalBusiness JSON-LD structured data for Google search
-const localBusinessJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
-  name: 'Kora Digital',
-  description: 'Web design, app development, and Google Business optimization for businesses in Ethiopia.',
-  url: 'https://koradigital.et',
-  logo: 'https://koradigital.et/logo.svg',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: '[PLACEHOLDER — add street address]',
-    addressLocality: 'Addis Ababa',
-    addressRegion: 'Addis Ababa City Administration',
-    addressCountry: 'ET',
-  },
-  geo: {
-    '@type': 'GeoCoordinates',
-    latitude: 9.0222, // Addis Ababa approximate center
-    longitude: 38.7468,
-  },
-  contactPoint: {
-    '@type': 'ContactPoint',
-    telephone: '+251900000000', // [PLACEHOLDER — replace with real number]
-    contactType: 'customer service',
-  },
-  openingHours: 'Mo-Sa 09:00-18:00',
-  sameAs: [
-    'https://t.me/koradigital', // [PLACEHOLDER]
-    'https://instagram.com/koradigital', // [PLACEHOLDER]
-    'https://linkedin.com/company/koradigital', // [PLACEHOLDER]
-  ],
-};
+function localBusinessJsonLd(locale: string) {
+  const isAm = locale === 'am';
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    name: isAm ? SITE_NAME.am : SITE_NAME.en,
+    alternateName: isAm ? SITE_NAME.en : SITE_NAME.am,
+    description: isAm
+      ? 'ስኬት ሶሉሽንስ በአዲስ አበባ ለሚገኙ ቢዝነሶች ድረ-ገጽ፣ ድር እና ሞባይል አፕ፣ የGoogle Business Profile አስተዳደር፣ አካባቢያዊ SEO፣ ትንታኔ እና ቀጣይ ድጋፍ ይሰጣል።'
+      : 'Siket Solutions builds websites, web and mobile apps, Google Business Profiles, local SEO, analytics, and ongoing support for businesses in Addis Ababa.',
+    ...(SITE_URL ? { url: SITE_URL, logo: `${SITE_URL}/logo.svg` } : {}),
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: isAm ? 'አዲስ አበባ' : 'Addis Ababa',
+      addressCountry: 'ET',
+    },
+    areaServed: {
+      '@type': 'City',
+      name: 'Addis Ababa',
+      containedInPlace: {
+        '@type': 'Country',
+        name: 'Ethiopia',
+      },
+    },
+    availableLanguage: ['English', 'Amharic'],
+  };
+}
 
 type Props = {
   children: React.ReactNode;
@@ -72,44 +68,35 @@ type Props = {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'hero' });
+  const t = await getTranslations({ locale, namespace: 'seo' });
+  const name = siteName(locale);
 
   return {
+    ...(SITE_URL ? { metadataBase: new URL(SITE_URL) } : {}),
     title: {
-      default: 'Kora Digital — Web Design, Apps & Google Presence | Addis Ababa',
-      template: '%s | Kora Digital',
+      default: t('defaultTitle'),
+      template: `%s | ${name}`,
     },
-    description: t('subtitle'),
-    keywords: ['web design Ethiopia', 'app development Addis Ababa', 'Google Business Profile Ethiopia', 'digital agency Ethiopia', 'ኮራ ዲጂታል'],
-    authors: [{ name: 'Kora Digital' }],
+    description: t('defaultDescription'),
+    keywords: locale === 'am'
+      ? ['ድረ-ገጽ ዲዛይን አዲስ አበባ', 'ሞባይል አፕ', 'Google Business Profile', 'አካባቢያዊ SEO', 'ስኬት ሶሉሽንስ', 'Siket Solutions']
+      : ['web design Addis Ababa', 'app development Ethiopia', 'Google Business Profile Ethiopia', 'local SEO Addis Ababa', 'Siket Solutions', 'ስኬት ሶሉሽንስ'],
+    authors: [{ name: SITE_NAME.en }],
     openGraph: {
       type: 'website',
       locale: locale === 'am' ? 'am_ET' : 'en_US',
-      url: 'https://koradigital.et',
-      siteName: 'Kora Digital',
-      title: 'Kora Digital — Digital Agency for Ethiopian Businesses',
-      description: t('subtitle'),
-      images: [
-        {
-          url: 'https://koradigital.et/og-image.jpg', // [PLACEHOLDER — create OG image]
-          width: 1200,
-          height: 630,
-          alt: 'Kora Digital',
-        },
-      ],
+      alternateLocale: locale === 'am' ? ['en_US'] : ['am_ET'],
+      url: SITE_URL ? `${SITE_URL}/${locale}` : `/${locale}`,
+      siteName: name,
+      title: t('ogTitle'),
+      description: t('defaultDescription'),
     },
     twitter: {
       card: 'summary_large_image',
-      title: 'Kora Digital',
-      description: t('subtitle'),
+      title: t('ogTitle'),
+      description: t('defaultDescription'),
     },
-    alternates: {
-      canonical: `https://koradigital.et/${locale === 'en' ? '' : locale}`,
-      languages: {
-        en: 'https://koradigital.et/',
-        am: 'https://koradigital.et/am',
-      },
-    },
+    alternates: localeAlternates('/', locale),
     robots: {
       index: true,
       follow: true,
@@ -142,7 +129,7 @@ export default async function LocaleLayout({ children, params }: Props) {
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd(locale)) }}
         />
       </head>
       <body className="antialiased">

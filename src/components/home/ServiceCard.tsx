@@ -3,7 +3,7 @@
  * Features:
  *  - Ambient top laser glow and card spotlight hover
  *  - Frosted glass icon container with glowing halo
- *  - Tech specification badges and live feature tags
+ *  - Service category and capability list
  *  - Dynamic arrow transition on hover
  */
 'use client';
@@ -33,48 +33,47 @@ export default function ServiceCard({
   const locale = useLocale();
   const isAm = locale === 'am';
 
-  // Default features if not passed
   const defaultFeatures: Record<string, { badge: string; list: string[] }> = isAm
     ? {
         'web-design': {
-          badge: 'NEXT.JS 16 · REACT 19',
-          list: ['ሞባይል-ዓቀፍ እና ፈጣን ገፅታ', 'የኢትዮ ቴሌኮም ዝቅተኛ ዳታ ፍጆታ', 'ባለሁለት ቋንቋ (እንግሊዝኛ + አማርኛ)'],
+          badge: 'WEBSITES',
+          list: ['ብጁ ዲዛይን', 'ለሞባይል የተመቻቸ', 'ለፍለጋ የተዘጋጀ'],
         },
         'app-dev': {
-          badge: 'FLUTTER · TYPESCRIPT',
-          list: ['የ Android እና iOS ሞባይል አፖች', 'የቴሌብር እና CBE ብር ክፍያዎች ውህደት', 'የቀጥታ ዳታቤዝ ግንኙነት'],
+          badge: 'WEB + MOBILE APPS',
+          list: ['የድር መተግበሪያዎች', 'የሞባይል መተግበሪያዎች', 'ከንግድ ፍላጎት ጋር የተዛመደ ልማት'],
         },
         'gmb': {
-          badge: 'GOOGLE VERIFIED PARTNER',
-          list: ['Google Maps እና ፍለጋ ላይ መታየት', 'የአዲስ አበባ አድራሻ ማረጋገጫ', 'የደንበኞች አስተያየት እና ፎቶ አስተዳደር'],
+          badge: 'GOOGLE BUSINESS PROFILE',
+          list: ['የመገለጫ ዝግጅት', 'የመገለጫ አስተዳደር', 'የአካባቢ መረጃ ማሻሻያ'],
         },
         'seo': {
-          badge: 'ALGORITHM OPTIMIZED',
-          list: ['በኢትዮጵያ ውስጥ ቀዳሚ የፍለጋ ደረጃ', 'የፍጥነት እና Core Web Vitals 99+', 'ወርሃዊ የተጠቃሚዎች ትንታኔ ሪፖርት'],
+          badge: 'LOCAL SEO',
+          list: ['የአካባቢ ፍለጋ ማሻሻያ', 'የድረ-ገጽ ይዘት ማሻሻያ', 'የአፈጻጸም ሪፖርት'],
         },
       }
     : {
         'web-design': {
-          badge: 'NEXT.JS 16 · REACT 19',
-          list: ['Mobile-first & responsive', 'Ethio Telecom low-data optimized', 'Bilingual English + Amharic'],
+          badge: 'WEBSITES',
+          list: ['Custom design', 'Mobile-first layouts', 'Search-ready structure'],
         },
         'app-dev': {
-          badge: 'FLUTTER · TYPESCRIPT',
-          list: ['Android & iOS cross-platform', 'Telebirr & CBE payments sync', 'Real-time database sync'],
+          badge: 'WEB + MOBILE APPS',
+          list: ['Web applications', 'Mobile applications', 'Development for business needs'],
         },
         'gmb': {
-          badge: 'GOOGLE VERIFIED PARTNER',
-          list: ['Google Maps & Search setup', 'Local Addis Ababa verification', 'Review management & photos'],
+          badge: 'GOOGLE BUSINESS PROFILE',
+          list: ['Profile setup', 'Profile management', 'Local business information'],
         },
         'seo': {
-          badge: 'ALGORITHM OPTIMIZED',
-          list: ['Top search rankings in Ethiopia', 'Speed & Core Web Vitals 99+', 'Monthly analytics reporting'],
+          badge: 'LOCAL SEO',
+          list: ['Local search optimization', 'Website content improvements', 'Performance reporting'],
         },
       };
 
   const currentMeta = defaultFeatures[id] || {
     badge: badge || (isAm ? 'የምህንድስና ጥራት' : 'ENGINEERING EXCELLENCE'),
-    list: features || (isAm ? ['ብጁ መዋቅር', 'ከፍተኛ ፍጥነት', 'የ24/7 ክትትል'] : ['Custom architecture', 'High performance', '24/7 Monitoring']),
+    list: features || (isAm ? ['እቅድ ማውጣት', 'ልማት', 'ድጋፍ'] : ['Planning', 'Development', 'Support']),
   };
 
   return (
@@ -205,7 +204,7 @@ export default function ServiceCard({
             e.currentTarget.style.gap = '0.5rem';
           }}
         >
-          <span>{isAm ? 'አገልግሎቱን ይመልከቱ' : 'Explore Architecture'}</span>
+          <span>{isAm ? 'አገልግሎቱን ይመልከቱ' : 'Explore service'}</span>
           <span style={{ fontSize: '1.25rem' }}>→</span>
         </Link>
       </div>

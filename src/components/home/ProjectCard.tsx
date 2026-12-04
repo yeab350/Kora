@@ -1,37 +1,18 @@
-/**
- * ProjectCard — Client Component for portfolio preview on home page.
- * Upgraded with tech-card styling, rounded corners, cyber mesh overlay,
- * and pill-shaped tags.
- */
-'use client';
-
-import { useLocale } from 'next-intl';
-
 interface ProjectCardProps {
-  id: string;
   title: string;
   category: string;
   desc: string;
   tags: string[];
   icon: string;
-  color1: string;
-  color2: string;
-  live?: boolean;
 }
 
 export default function ProjectCard({
-  id: _id,
   title,
   category,
   desc,
   tags,
   icon,
-  color1,
-  color2,
-  live,
 }: ProjectCardProps) {
-  const locale = useLocale();
-  const isAm = locale === 'am';
   return (
     <div
       className="tech-card"
@@ -42,75 +23,25 @@ export default function ProjectCard({
         flexDirection: 'column',
       }}
     >
-      {/* Project preview area with gradient & cyber grid */}
+      {/* Branded project identifier instead of an unverified screenshot. */}
       <div
         style={{
-          height: '210px',
-          background: `linear-gradient(135deg, ${color1} 0%, ${color2} 100%)`,
+          minHeight: '176px',
+          aspectRatio: '16 / 7',
+          background: 'linear-gradient(140deg, #0F2D6B 0%, #173D80 72%, #D97706 72%, #F59E0B 100%)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          fontSize: '3.25rem',
+          fontSize: '3rem',
+          fontWeight: 800,
+          color: '#FBBF24',
           position: 'relative',
           overflow: 'hidden',
         }}
       >
-        {/* Subtle grid lines */}
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            backgroundImage:
-              'linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px)',
-            backgroundSize: '24px 24px',
-          }}
-        />
-
-        <div style={{ position: 'relative', zIndex: 1, filter: 'drop-shadow(0 8px 16px rgba(0,0,0,0.3))' }}>
+        <div aria-hidden="true" style={{ position: 'relative', zIndex: 1, textShadow: '0 4px 16px rgba(0,0,0,0.3)' }}>
           {icon}
         </div>
-
-        {live ? (
-          <span
-            style={{
-              position: 'absolute',
-              top: '14px',
-              right: '14px',
-              borderRadius: 'var(--radius-full)',
-              padding: '0.25rem 0.65rem',
-              fontSize: '0.68rem',
-              fontWeight: 800,
-              letterSpacing: '0.04em',
-              background: 'rgba(16, 185, 129, 0.95)',
-              color: '#ffffff',
-              boxShadow: '0 4px 12px rgba(16, 185, 129, 0.4)',
-              backdropFilter: 'blur(8px)',
-              zIndex: 1,
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.3rem',
-            }}
-          >
-            <span>★</span>
-            <span>{isAm ? 'የቀጥታ ስራ' : 'LIVE PROJECT'}</span>
-          </span>
-        ) : (
-          <span
-            className="placeholder-badge"
-            style={{
-              position: 'absolute',
-              top: '14px',
-              right: '14px',
-              borderRadius: 'var(--radius-full)',
-              padding: '0.2rem 0.6rem',
-              fontSize: '0.68rem',
-              letterSpacing: '0.04em',
-              zIndex: 1,
-            }}
-          >
-            {isAm ? 'የተጠናቀቀ ሥራ' : 'case study'}
-          </span>
-        )}
       </div>
 
       {/* Content */}
@@ -154,13 +85,15 @@ export default function ProjectCard({
         </p>
 
         {/* Tech tags */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
-          {tags.map((tag) => (
-            <span key={tag} className="tag">
-              {tag}
-            </span>
-          ))}
-        </div>
+        {tags.length > 0 && (
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
+            {tags.map((tag) => (
+              <span key={tag} className="tag">
+                {tag}
+              </span>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

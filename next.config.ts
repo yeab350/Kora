@@ -1,5 +1,5 @@
 /**
- * Next.js configuration for Kora Digital website.
+ * Next.js configuration for the Siket Solutions website.
  * Integrates next-intl plugin for i18n routing.
  */
 import type { NextConfig } from 'next';

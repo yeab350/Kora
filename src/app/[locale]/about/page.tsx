@@ -5,12 +5,7 @@
  *  2. Company story
  *  3. Mission statement
  *  4. Core values
- *  5. 8 team member cards (photo placeholder, name, role)
- *
- * PLACEHOLDER: Replace each team member's name, role, and photo in:
- *  - messages/en.json → team.members[0..7]
- *  - messages/am.json → team.members[0..7]
- *  - public/team/ directory → add team-1.jpg through team-8.jpg
+ *  5. Founder cards with initials avatars
  */
 import type { Metadata } from 'next';
 import { useTranslations, useLocale } from 'next-intl';
@@ -18,36 +13,41 @@ import { getTranslations } from 'next-intl/server';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ScrollReveal from '@/components/ScrollReveal';
+import { localeAlternates, siteName } from '@/lib/site';
 
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'about' });
+  const seo = await getTranslations({ locale, namespace: 'seo' });
+  const isAm = locale === 'am';
+  const title = isAm ? 'ታሪካችን' : 'Our Story';
+  const brandedTitle = `${title} | ${siteName(locale)}`;
+  const description = seo('aboutDescription');
   return {
-    title: `About Us — Kora Digital`,
-    description: t('mission'),
+    title,
+    description,
+    openGraph: {
+      type: 'website',
+      locale: isAm ? 'am_ET' : 'en_US',
+      alternateLocale: isAm ? ['en_US'] : ['am_ET'],
+      title: brandedTitle,
+      description,
+      siteName: siteName(locale),
+      url: `/${locale}/about`,
+    },
+    alternates: localeAlternates('/about', locale),
   };
 }
 
-// Team member avatar colors (one per member, will be replaced with real photos)
-const avatarColors = [
-  '#1a4080', '#065f46', '#7c2d12', '#4c1d95',
-  '#0f766e', '#92400e', '#1e3a5f', '#14532d',
-];
-
-const avatarEmojis = ['👨‍💻', '👨‍💻', '🎨', '⚙️', '📊', '📈', '☁️', '📋'];
-
 function TeamMemberCard({ index }: { index: number }) {
   const t = useTranslations('team');
-  const locale = useLocale();
-  const isAm = locale === 'am';
   const member = t.raw(`members.${index}`) as {
     name: string;
     role: string;
-    dept: string;
-    placeholder: boolean;
+    responsibility?: string;
   };
+  const initials = member.name.split(/\s+/).map((part) => part[0]).join('').toUpperCase();
 
   return (
     <ScrollReveal delay={index * 50}>
@@ -60,41 +60,26 @@ function TeamMemberCard({ index }: { index: number }) {
           borderRadius: 'var(--radius-xl)',
         }}
       >
-        {/* Photo placeholder with Tech Border Glow */}
-        <div style={{ position: 'relative', display: 'inline-block', marginBottom: '1.25rem' }}>
-          <div
-            style={{
-              width: '96px',
-              height: '96px',
-              borderRadius: 'var(--radius-full)',
-              background: `linear-gradient(135deg, ${avatarColors[index]} 0%, ${avatarColors[(index + 2) % 8]} 100%)`,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: '2.5rem',
-              margin: '0 auto',
-              border: '3px solid rgba(37, 99, 235, 0.4)',
-              boxShadow: '0 8px 20px rgba(0,0,0,0.25)',
-            }}
-          >
-            {avatarEmojis[index]}
-          </div>
-          {member.placeholder && (
-            <span
-              className="placeholder-badge"
-              style={{
-                position: 'absolute',
-                bottom: '-6px',
-                left: '50%',
-                transform: 'translateX(-50%)',
-                fontSize: '0.62rem',
-                whiteSpace: 'nowrap',
-                borderRadius: 'var(--radius-full)',
-              }}
-            >
-              {isAm ? 'ፎቶ' : 'Photo'}
-            </span>
-          )}
+        <div
+          aria-hidden="true"
+          style={{
+            width: '88px',
+            height: '88px',
+            aspectRatio: '1',
+            borderRadius: '50%',
+            background: 'linear-gradient(145deg, #0F2D6B, #173D80)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            color: '#FBBF24',
+            fontSize: '1.6rem',
+            fontWeight: 800,
+            margin: '0 auto 1.25rem',
+            border: '2px solid #D97706',
+            boxShadow: '0 8px 20px rgba(15, 45, 107, 0.2)',
+          }}
+        >
+          {initials}
         </div>
 
         <h3
@@ -118,15 +103,11 @@ function TeamMemberCard({ index }: { index: number }) {
         >
           {member.role}
         </p>
-        <span
-          className="tag"
-          style={{
-            fontSize: '0.75rem',
-            fontWeight: '600',
-          }}
-        >
-          {member.dept}
-        </span>
+        {member.responsibility && (
+          <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', margin: 0 }}>
+            {member.responsibility}
+          </p>
+        )}
       </div>
     </ScrollReveal>
   );
@@ -191,31 +172,9 @@ function TeamSection() {
             {t('subtitle')}
           </p>
 
-          {/* Placeholder notice */}
-          <div style={{
-            background: 'rgba(37, 99, 235, 0.06)',
-            border: '1px dashed rgba(37, 99, 235, 0.3)',
-            borderRadius: '0.75rem',
-            padding: '1rem 1.5rem',
-            marginTop: '1.5rem',
-            display: 'inline-flex',
-            alignItems: 'flex-start',
-            gap: '0.75rem',
-            maxWidth: '600px',
-            textAlign: 'left',
-          }}>
-            <span style={{ fontSize: '1.2rem', flexShrink: 0 }}>ℹ️</span>
-            <p style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', margin: 0 }}>
-              {isAm ? (
-                <><strong>[የማሳያ ይዘት]</strong> የመስራቾችን ስም፣ የስራ ድርሻ እና ፎቶዎች በ<code>messages/am.json</code> ውስጥ ማስተካከል ይቻላል።</>
-              ) : (
-                <><strong>[PLACEHOLDER]</strong> Replace team member names, roles, and photos in <code>messages/en.json</code>. Add real photos to <code>public/team/team-1.jpg</code> through <code>team-8.jpg</code>.</>
-              )}
-            </p>
-          </div>
         </ScrollReveal>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '1.25rem' }}>
+        <div className="founder-grid">
           {Array.from({ length: 8 }).map((_, i) => (
             <TeamMemberCard key={i} index={i} />
           ))}
@@ -261,6 +220,9 @@ export default function AboutPage() {
               <ScrollReveal>
                 <span className="section-badge">{isAm ? 'የእኛ ታሪክ' : 'Our story'}</span>
                 <h2 className="section-title" style={{ marginTop: '1rem' }}>{t('title')}</h2>
+                <p style={{ fontSize: '1rem', color: 'var(--text-primary)', lineHeight: '1.8', fontWeight: '600', marginBottom: '1.25rem' }}>
+                  {t('nameMeaning')}
+                </p>
                 {t('story').split('\n\n').map((para, i) => (
                   <p key={i} style={{ fontSize: '0.97rem', color: 'var(--text-secondary)', lineHeight: '1.8', marginBottom: '1rem' }}>
                     {para}
@@ -281,10 +243,8 @@ export default function AboutPage() {
                     {isAm ? 'በአሃዞች' : 'By the Numbers'}
                   </h3>
                   {[
-                    { number: '8', label: isAm ? 'መስራቾች' : 'Co-founders', emoji: '👥' },
-                    { number: '4', label: isAm ? 'የሶፍትዌር መሀንዲሶች' : 'Software Engineers', emoji: '💻' },
-                    { number: '4', label: isAm ? 'የኮምፒውተር ሳይንቲስቶች' : 'Computer Scientists', emoji: '🔬' },
-                    { number: '2025', label: isAm ? 'የተመሰረተበት' : 'Founded', emoji: '📅' },
+                    { number: '4', label: isAm ? 'የሶፍትዌር ኢንጂነሪንግ' : 'Software Engineering', emoji: '💻' },
+                    { number: '4', label: isAm ? 'የኮምፒውተር ሳይንስ' : 'Computer Science', emoji: '🔬' },
                     { number: isAm ? 'አዲስ አበባ' : 'Addis Ababa', label: isAm ? 'ዋና መሥሪያ ቤት' : 'HQ Location', emoji: '📍' },
                   ].map((stat) => (
                     <div key={stat.label} style={{
