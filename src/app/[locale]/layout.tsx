@@ -15,7 +15,7 @@ import { getMessages, getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import { ThemeProvider } from '@/components/ThemeProvider';
-import { localeAlternates, SITE_NAME, SITE_URL, siteName } from '@/lib/site';
+import { localeAlternates, SITE_EMAIL, SITE_NAME, SITE_URL, siteName } from '@/lib/site';
 import '../globals.css';
 
 // Latin font — Inter for clean modern look
@@ -43,6 +43,7 @@ function localBusinessJsonLd(locale: string) {
     description: isAm
       ? 'ስኬት ሶሉሽንስ በአዲስ አበባ ለሚገኙ ቢዝነሶች ድረ-ገጽ፣ ድር እና ሞባይል አፕ፣ የGoogle Business Profile አስተዳደር፣ አካባቢያዊ SEO፣ ትንታኔ እና ቀጣይ ድጋፍ ይሰጣል።'
       : 'Siket Solutions builds websites, web and mobile apps, Google Business Profiles, local SEO, analytics, and ongoing support for businesses in Addis Ababa.',
+    email: SITE_EMAIL,
     ...(SITE_URL ? { url: SITE_URL, logo: `${SITE_URL}/logo.svg` } : {}),
     address: {
       '@type': 'PostalAddress',

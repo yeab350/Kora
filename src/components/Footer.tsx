@@ -11,6 +11,7 @@
 
 import { Link, useRouter, usePathname } from '@/i18n/navigation';
 import { useLocale, useTranslations } from 'next-intl';
+import { SITE_EMAIL } from '@/lib/site';
 import Logo from './Logo';
 
 export default function Footer() {
@@ -18,7 +19,7 @@ export default function Footer() {
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
-  const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim();
+  const contactEmail = SITE_EMAIL;
 
   const switchLocale = (newLocale: 'en' | 'am') => {
     document.cookie = `NEXT_LOCALE=${newLocale}; path=/; max-age=31536000`;

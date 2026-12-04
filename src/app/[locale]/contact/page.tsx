@@ -7,13 +7,11 @@ import { useTranslations, useLocale } from 'next-intl';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import ScrollReveal from '@/components/ScrollReveal';
+import { SITE_EMAIL } from '@/lib/site';
 
 const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID;
-const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim();
 const FORMSPREE_URL = FORMSPREE_ID ? `https://formspree.io/f/${FORMSPREE_ID}` : null;
-const MAILTO_FALLBACK = CONTACT_EMAIL
-  ? `mailto:${CONTACT_EMAIL}?subject=Contact%20Siket%20Solutions`
-  : 'mailto:?subject=Contact%20Siket%20Solutions';
+const MAILTO_FALLBACK = `mailto:${SITE_EMAIL}?subject=Contact%20Siket%20Solutions`;
 
 type FormState = 'idle' | 'sending' | 'success' | 'error';
 
